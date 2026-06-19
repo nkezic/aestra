@@ -168,7 +168,6 @@ export default function StockEntryModal({ open, entry, products, onSave, onClose
                                             type="number"
                                             value={item.quantity}
                                             size="small"
-                                            fullWidth
                                             placeholder="0"
                                             onChange={(e) => handleQuantityChange(item.key, e.target.value)}
                                             slotProps={{

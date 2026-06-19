@@ -28,7 +28,7 @@
 
 .entry-col-headers {
     display: grid;
-    grid-template-columns: 1fr 120px 36px;
+    grid-template-columns: 1fr 80px 36px;
     align-items: center;
     gap: 9px;
     margin-bottom: 6px;
@@ -51,7 +51,7 @@
 
 .entry-line {
     display: grid;
-    grid-template-columns: 1fr 120px 36px;
+    grid-template-columns: 1fr 80px 36px;
     align-items: center;
     gap: 9px;
 }
