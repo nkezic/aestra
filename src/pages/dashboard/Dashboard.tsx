@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, NavLink, Outlet } from "react-router-dom";
+import { useNavigate, NavLink, Outlet, useLocation } from "react-router-dom";
 
 //Services
 import { logout } from "../../services/authService";
@@ -29,11 +29,18 @@ const navItems = [
     { label: "Ulaz", path: "/dashboard/inbound", icon: <InputIcon /> }
 ];
 
+const PAGE_TITLES: Record<string, string> = {
+    "/dashboard/products": "Proizvodi",
+    "/dashboard/inbound": "Ulaz",
+};
+
 export default function Dashboard() {
     const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
     const [isDisplayNameOpen, setIsDisplayNameOpen] = useState<boolean>(false);
 
     const { user, setUser } = useAuthStore();
+    const { pathname } = useLocation();
+    const pageTitle = PAGE_TITLES[pathname] ?? "";
     const navigate = useNavigate();
 
     const handleLogout = async () => {
@@ -48,15 +55,13 @@ export default function Dashboard() {
 
     return (
         <Box className="layout-root">
-            {isDrawerOpen && (
-                <Box
-                    className="sb-overlay"
-                    onClick={() => setIsDrawerOpen(false)}
-                />
-            )}
+            <Box
+                className={`sb-overlay${isDrawerOpen ? " visible" : ""}`}
+                onClick={() => setIsDrawerOpen(false)}
+            />
 
-            <Box component="aside" className={`sidebar${isDrawerOpen ? " open" : ""}`}>
-                <Box className="sb-toggle-wrap">
+            <Box className="mobile-topbar">
+                <Box className="mobile-ham">
                     <IconButton
                         size="small"
                         className="sb-toggle-btn"
@@ -65,7 +70,10 @@ export default function Dashboard() {
                         <MenuIcon />
                     </IconButton>
                 </Box>
+                <span className="mobile-topbar-title">{pageTitle}</span>
+            </Box>
 
+            <Box component="aside" className={`sidebar${isDrawerOpen ? " open" : ""}`}>
                 <Box className="sb-brand">
                     <img src="/aestra-icon-192.png" alt="Aestra" className="sb-logo-img" />
                     <Typography className="sb-brand-name">Aestra</Typography>

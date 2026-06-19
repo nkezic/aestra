@@ -176,6 +176,11 @@
 }
 
 @media (max-width: 900px) {
+    .products-title,
+    .products-subtitle {
+        display: none;
+    }
+
     .products-head {
         margin-bottom: 16px;
     }
