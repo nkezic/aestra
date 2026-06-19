@@ -21,21 +21,12 @@
     box-shadow: 0 24px 60px rgba(20, 24, 40, .12), 0 6px 18px rgba(20, 24, 40, .08);
 }
 
-.login-mark {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #4f7df0;
-    color: #fff;
+.login-mark-img {
+    display: block;
     width: 52px;
     height: 52px;
     margin: 0 auto 14px;
-    border-radius: 15px;
-    box-shadow: 0 6px 18px -6px #4f7df0;
-}
-
-.login-mark svg {
-    font-size: 28px;
+    object-fit: contain;
 }
 
 .login-brand {

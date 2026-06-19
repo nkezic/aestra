@@ -10,7 +10,6 @@ import useAuthStore from "../../store/useAuthStore";
 //Material-UI
 import { Box, Button, CircularProgress, InputAdornment, TextField } from "@mui/material";
 import {
-    AutoAwesome as AutoAwesomeIcon,
     EmailOutlined as EmailOutlinedIcon,
     LockOutlined as LockOutlinedIcon
 } from "@mui/icons-material";
@@ -46,9 +45,7 @@ export default function LoginPage() {
     return (
         <main className="login-stage">
             <Box className="login-card">
-                <Box className="login-mark">
-                    <AutoAwesomeIcon />
-                </Box>
+                <img src="/aestra-icon-192.png" alt="Aestra" className="login-mark-img" />
                 <p className="login-brand">Aestra</p>
 
                 <div className="login-field">

@@ -12,7 +12,6 @@ import { Box, IconButton, Tooltip, Typography } from "@mui/material";
 import {
     Menu as MenuIcon,
     Close as CloseIcon,
-    AutoAwesome as AutoAwesomeIcon,
     Input as InputIcon,
     Inventory as InventoryIcon,
     ExitToApp as ExitToAppIcon,
@@ -63,9 +62,7 @@ export default function Dashboard() {
                 </Box>
 
                 <Box className="sb-brand">
-                    <Box className="sb-logo">
-                        <AutoAwesomeIcon />
-                    </Box>
+                    <img src="/aestra-icon-192.png" alt="Aestra" className="sb-logo-img" />
                     <Typography className="sb-brand-name">Aestra</Typography>
                     <Box
                         className="sb-close-btn"
