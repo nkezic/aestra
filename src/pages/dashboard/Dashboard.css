@@ -162,14 +162,36 @@
     min-width: 0;
 }
 
+.sb-user-name-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
 .sb-user-name {
-    display: block;
     color: #4f7df0;
     font-size: 13px;
     font-weight: 700;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
+    min-width: 0;
+}
+
+.sb-user-name-row .sb-edit-name {
+    width: 20px;
+    height: 20px;
+    color: #9098ad;
+    transition: color 0.14s;
+}
+
+.sb-edit-name svg {
+    font-size: 14px;
+}
+
+.sb-edit-name:hover {
+    color: #4f7df0;
 }
 
 .sb-user-email {

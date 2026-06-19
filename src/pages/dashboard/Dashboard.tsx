@@ -7,6 +7,9 @@ import { logout } from "../../services/authService";
 //Store
 import useAuthStore from "../../store/useAuthStore";
 
+//Components
+import DisplayNameModal from "../../components/modals/DisplayNameModal";
+
 //Material-UI
 import { Box, IconButton, Tooltip, Typography } from "@mui/material";
 import {
@@ -15,7 +18,8 @@ import {
     Input as InputIcon,
     Inventory as InventoryIcon,
     ExitToApp as ExitToAppIcon,
-    Person as PersonIcon
+    Person as PersonIcon,
+    Edit as EditIcon
 } from "@mui/icons-material";
 
 import "./Dashboard.css";
@@ -27,6 +31,7 @@ const navItems = [
 
 export default function Dashboard() {
     const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
+    const [isDisplayNameOpen, setIsDisplayNameOpen] = useState<boolean>(false);
 
     const { user, setUser } = useAuthStore();
     const navigate = useNavigate();
@@ -92,7 +97,18 @@ export default function Dashboard() {
                         {user?.displayName ? getInitials(user.displayName) : <PersonIcon />}
                     </Box>
                     <Box className="sb-user-info">
-                        <span className="sb-user-name">{user?.displayName ?? user?.email}</span>
+                        <Box className="sb-user-name-row">
+                            <span className="sb-user-name">{user?.displayName ?? user?.email}</span>
+                            <Tooltip title="Izmeni ime" placement="top">
+                                <IconButton
+                                    size="small"
+                                    className="sb-edit-name"
+                                    onClick={() => setIsDisplayNameOpen(true)}
+                                >
+                                    <EditIcon />
+                                </IconButton>
+                            </Tooltip>
+                        </Box>
                         <span className="sb-user-email">{user?.email}</span>
                     </Box>
                     <Tooltip title="Odjava" placement={isDrawerOpen ? "top" : "right"}>
@@ -105,6 +121,11 @@ export default function Dashboard() {
                         </IconButton>
                     </Tooltip>
                 </Box>
+
+                <DisplayNameModal
+                    open={isDisplayNameOpen}
+                    onClose={() => setIsDisplayNameOpen(false)}
+                />
             </Box>
 
             <Box component="main" className="layout-main">
