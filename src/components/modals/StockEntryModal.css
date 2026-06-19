@@ -1,0 +1,74 @@
+.entry-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.entry-block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.entry-block-label {
+    color: #5a6178;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.entry-count {
+    background: #eef0f5;
+    color: #5a6178;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 999px;
+}
+
+.entry-col-headers {
+    display: grid;
+    grid-template-columns: 1fr 120px 36px;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 6px;
+    padding: 0 2px;
+}
+
+.entry-col-headers span {
+    color: #5a6178;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.entry-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.entry-line {
+    display: grid;
+    grid-template-columns: 1fr 120px 36px;
+    align-items: center;
+    gap: 9px;
+}
+
+.entry-line .entry-line-del {
+    width: 36px;
+    height: 36px;
+    color: #9098ad;
+    border-radius: 8px;
+    transition: background .15s, color .15s;
+}
+
+.entry-line .entry-line-del:not(:disabled):hover {
+    background: #fdeaec;
+    color: #e11d48;
+}
+
+.entry-line .entry-line-del:disabled {
+    opacity: 0.3;
+}

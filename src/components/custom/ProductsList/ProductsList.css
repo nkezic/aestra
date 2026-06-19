@@ -1,0 +1,111 @@
+.prod-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.prod-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+    padding: 14px 18px;
+    border: 1px solid #e8eaf1;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(20, 24, 40, .04);
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.pi-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.pi-name {
+    color: #1c2030;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pi-price {
+    font-size: 13px;
+    color: #5a6178;
+}
+
+.pi-cur {
+    font-size: 11px;
+    color: #9098ad;
+}
+
+.pi-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stock-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 42px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.stock-badge.is-ok {
+    background: #eef1f6;
+    color: #5a6178;
+}
+
+.stock-badge.is-out {
+    background: #fdeaec;
+    color: #c41d3b;
+}
+
+.pi-actions {
+    display: flex;
+    gap: 2px;
+}
+
+.pi-actions .pi-icon-btn {
+    width: 32px;
+    height: 32px;
+    color: #9098ad;
+    border-radius: 8px;
+    transition: background .15s, color .15s;
+}
+
+.pi-actions .pi-icon-btn svg {
+    font-size: 17px;
+}
+
+.pi-actions .pi-action-edit:hover {
+    background: #eef0f5;
+    color: #1c2030;
+}
+
+.pi-actions .pi-action-del:hover {
+    background: #fdeaec;
+    color: #e11d48;
+}
+
+@media (max-width: 500px) {
+    .pi-right {
+        gap: 6px;
+    }
+
+    .stock-badge {
+        min-width: 36px;
+        font-size: 12px;
+    }
+}

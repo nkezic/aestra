@@ -1,0 +1,87 @@
+.uc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.uc-card {
+    background: #fff;
+    padding: 14px 18px;
+    border: 1px solid #e8eaf1;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(20, 24, 40, .04);
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.uc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.uc-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1c2030;
+}
+
+.uc-date svg {
+    color: #9098ad;
+    font-size: 16px;
+}
+
+.uc-actions {
+    display: flex;
+    gap: 2px;
+}
+
+.uc-actions .uc-icon-btn {
+    width: 32px;
+    height: 32px;
+    color: #9098ad;
+    border-radius: 8px;
+    transition: background .15s, color .15s;
+}
+
+.uc-actions .uc-icon-btn svg {
+    font-size: 17px;
+}
+
+.uc-actions .uc-action-edit:hover {
+    background: #eef0f5;
+    color: #1c2030;
+}
+
+.uc-actions .uc-action-del:hover {
+    background: #fdeaec;
+    color: #e11d48;
+}
+
+.uc-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-top: 1px solid #e8eaf1;
+}
+
+.uc-item:first-child {
+    border-top: none;
+}
+
+.uc-name {
+    color: #5a6178;
+    font-size: 14px;
+}
+
+.uc-qty {
+    color: #1c2030;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
