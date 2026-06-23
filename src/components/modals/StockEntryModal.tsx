@@ -171,10 +171,7 @@ export default function StockEntryModal({ open, entry, products, onSave, onClose
                                             placeholder="0"
                                             onChange={(e) => handleQuantityChange(item.key, e.target.value)}
                                             slotProps={{
-                                                htmlInput: { min: 0, step: 1 },
-                                                input: {
-                                                    endAdornment: <InputAdornment position="end">kom</InputAdornment>
-                                                },
+                                                htmlInput: { min: 0, step: 1 }
                                             }}
                                         />
                                         <IconButton
