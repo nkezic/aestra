@@ -1,4 +1,4 @@
-import { Timestamp, collection, doc, getDocs, runTransaction, serverTimestamp } from "firebase/firestore";
+import { Timestamp, QueryConstraint, collection, doc, getDocs, orderBy, query, runTransaction, serverTimestamp, where } from "firebase/firestore";
 import { auth, db } from "../lib/firebase";
 
 //Models
@@ -14,8 +14,12 @@ function aggregateByProduct(items: StockEntryItem[]): Map<string, number> {
     return map;
 }
 
-export async function getStockEntries(): Promise<StockEntry[]> {
-    const snap = await getDocs(col);
+export async function getStockEntries(from?: Date, to?: Date): Promise<StockEntry[]> {
+    const constraints: QueryConstraint[] = [orderBy("date", "desc")];
+    if (from) constraints.push(where("date", ">=", Timestamp.fromDate(from)));
+    if (to) constraints.push(where("date", "<=", Timestamp.fromDate(to)));
+
+    const snap = await getDocs(query(col, ...constraints));
     return snap.docs.map((d) => {
         const data = d.data();
         return {
@@ -24,8 +28,8 @@ export async function getStockEntries(): Promise<StockEntry[]> {
             items: data.items as StockEntryItem[],
             createdBy: (data.createdBy as string) ?? "",
             createdAt: data.createdAt?.toDate() ?? null
-        }
-    })
+        };
+    });
 }
 
 export async function addStockEntry(data: StockEntryInput): Promise<void> {

@@ -13,6 +13,9 @@ import useStockEntryStore from "../../../store/useStockEntryStore";
 import { useFetchProducts } from "../../../hooks/useFetchProducts";
 import { useFetchStockEntries } from "../../../hooks/useFetchStockEntries";
 
+//Helpers
+import { getPeriodDates, Period } from "../../../helpers/dates";
+
 //Models
 import type { StockEntry, StockEntryInput } from "../../../models/StockEntry";
 
@@ -35,10 +38,8 @@ import {
 
 import "./StockEntriesPage.css";
 
-type Period = "all" | "7d" | "30d" | "custom";
-
 const PERIOD_OPTIONS: { value: Period; label: string }[] = [
-    { value: "all", label: "Sve" },
+    { value: "today", label: "Danas" },
     { value: "7d", label: "7 dana" },
     { value: "30d", label: "30 dana" },
     { value: "custom", label: "Period" },
@@ -49,19 +50,28 @@ export default function StockEntriesPage() {
     const [selected, setSelected] = useState<StockEntry | null>(null);
     const [entryToDelete, setEntryToDelete] = useState<StockEntry | null>(null);
     const [query, setQuery] = useState<string>("");
-    const [period, setPeriod] = useState<Period>("all");
+    const [period, setPeriod] = useState<Period>("today");
     const [from, setFrom] = useState<Dayjs | null>(null);
     const [to, setTo] = useState<Dayjs | null>(null);
 
     const { products } = useProductStore();
-    const { stockEntries, loading } = useStockEntryStore();
+    const { stockEntries, loading, setStockEntries } = useStockEntryStore();
     const fetchProducts = useFetchProducts();
     const fetchStockEntries = useFetchStockEntries();
 
     useEffect(() => {
         fetchProducts();
-        fetchStockEntries();
     }, []);
+
+    useEffect(() => {
+        if (period === "custom" && !(from && to)) {
+            setStockEntries([]);
+            return;
+        }
+
+        const dates = getPeriodDates(period, from, to);
+        fetchStockEntries(dates.from, dates.to);
+    }, [period, from, to]);
 
     const openAdd = () => {
         setSelected(null);
@@ -110,23 +120,10 @@ export default function StockEntriesPage() {
 
     const filtered = useMemo(() => {
         const q = query.trim().toLowerCase();
-        let lo: Dayjs | null = null;
-        let hi: Dayjs | null = null;
+        if (!q) return stockEntries;
 
-        if (period === "7d") lo = dayjs().subtract(7, "day").startOf("day");
-        else if (period === "30d") lo = dayjs().subtract(30, "day").startOf("day");
-        else if (period === "custom") { lo = from; hi = to; }
-
-        return stockEntries.filter((e) => {
-            const d = dayjs(e.date);
-            if (lo && d.isBefore(lo, "day")) return false;
-            if (hi && d.isAfter(hi, "day")) return false;
-            if (q && !e.items.some((i) => i.productName.toLowerCase().includes(q))) return false;
-            return true;
-        });
-    }, [stockEntries, query, period, from, to]);
-
-    const hasFilters = query.trim() !== "" || period !== "all";
+        return stockEntries.filter((e) => e.items.some((i) => i.productName.toLowerCase().includes(q)));
+    }, [stockEntries, query]);
 
     return (
         <Box className="se-page">
@@ -223,9 +220,9 @@ export default function StockEntriesPage() {
                         icon={<SearchOffIcon />}
                         title="Nema rezultata"
                         subtitle={
-                            hasFilters
-                                ? "Nema prijema za izabrane filtere."
-                                : "Još uvek nema evidentiranih ulaza."
+                            query.trim()
+                                ? "Nema prijema koji odgovaraju pretrazi."
+                                : "Nema evidentiranih ulaza za odabrani period."
                         }
                     />
                 ) : (
