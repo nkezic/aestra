@@ -6,7 +6,7 @@ import type { Product } from "../../models/Product";
 import type { StockEntry, StockEntryInput, StockEntryItem } from "../../models/StockEntry";
 
 //Material-UI
-import { Box, Button, IconButton, InputAdornment, MenuItem, TextField, Typography } from "@mui/material";
+import { Box, Button, IconButton, MenuItem, TextField, Typography } from "@mui/material";
 import { Add as AddIcon, Close as CloseIcon, Delete as DeleteIcon } from "@mui/icons-material";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 
