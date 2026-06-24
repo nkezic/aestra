@@ -14,7 +14,6 @@ export async function getCustomers(): Promise<Customer[]> {
             id: d.id,
             name: data.name as string,
             phone: (data.phone as string) ?? "",
-            email: (data.email as string) ?? "",
             city: (data.city as string) ?? "",
             note: (data.note as string) ?? "",
             createdBy: (data.createdBy as string) ?? "",

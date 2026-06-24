@@ -19,7 +19,6 @@ interface CustomerModalProps {
 export default function CustomerModal({ open, customer, onSave, onClose }: CustomerModalProps) {
     const [name, setName] = useState<string>("");
     const [phone, setPhone] = useState<string>("");
-    const [email, setEmail] = useState<string>("");
     const [city, setCity] = useState<string>("");
     const [note, setNote] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(false);
@@ -28,7 +27,6 @@ export default function CustomerModal({ open, customer, onSave, onClose }: Custo
         if (open) {
             setName(customer?.name ?? "");
             setPhone(customer?.phone ?? "");
-            setEmail(customer?.email ?? "");
             setCity(customer?.city ?? "");
             setNote(customer?.note ?? "");
         }
@@ -40,7 +38,6 @@ export default function CustomerModal({ open, customer, onSave, onClose }: Custo
             await onSave({
                 name: name.trim(),
                 phone: phone.trim(),
-                email: email.trim(),
                 city: city.trim(),
                 note: note.trim()
             });
@@ -89,13 +86,6 @@ export default function CustomerModal({ open, customer, onSave, onClose }: Custo
                         size="small"
                         fullWidth
                         onChange={(e) => setPhone(e.target.value)}
-                    />
-                    <TextField
-                        label="Email"
-                        value={email}
-                        size="small"
-                        fullWidth
-                        onChange={(e) => setEmail(e.target.value)}
                     />
                     <TextField
                         label="Grad"

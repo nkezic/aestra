@@ -9,7 +9,6 @@ import {
     Person as PersonIcon,
     LocationOn as LocationOnIcon,
     Phone as PhoneIcon,
-    Email as EmailIcon,
 } from "@mui/icons-material";
 
 import "./CustomersList.css";
@@ -32,7 +31,7 @@ export default function CustomersList({ customers, onEdit, onDelete }: Customers
                     <Box className="ci-info">
                         <span className="ci-name">{customer.name}</span>
 
-                        {(customer.city || customer.phone || customer.email) && (
+                        {(customer.city || customer.phone) && (
                             <Box className="ci-meta-row">
                                 {customer.city && (
                                     <span className="ci-meta-item">
@@ -44,12 +43,6 @@ export default function CustomersList({ customers, onEdit, onDelete }: Customers
                                     <span className="ci-meta-item">
                                         <PhoneIcon className="ci-meta-icon" />
                                         {customer.phone}
-                                    </span>
-                                )}
-                                {customer.email && (
-                                    <span className="ci-meta-item">
-                                        <EmailIcon className="ci-meta-icon" />
-                                        {customer.email}
                                     </span>
                                 )}
                             </Box>
