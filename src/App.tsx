@@ -13,6 +13,7 @@ import ProtectedRoute from "./components/routing/ProtectedRoute";
 import Dashboard from "./pages/dashboard/Dashboard";
 import ProductsPage from "./pages/dashboard/products/ProductsPage";
 import StockEntriesPage from "./pages/dashboard/stockEntries/StockEntriesPage";
+import CustomersPage from "./pages/dashboard/customers/CustomersPage";
 import LoginPage from "./pages/login/LoginPage";
 
 export default function App() {
@@ -43,6 +44,7 @@ export default function App() {
                     <Route index element={<Navigate to="/dashboard/products" replace />} />
                     <Route path="products" element={<ProductsPage />} />
                     <Route path="inbound" element={<StockEntriesPage />} />
+                    <Route path="customers" element={<CustomersPage />} />
                 </Route>
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

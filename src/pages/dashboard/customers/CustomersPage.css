@@ -1,0 +1,109 @@
+.customer-page {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    flex: 1;
+}
+
+.customer-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.customer-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.customer-head .customer-title {
+    color: #1c2030;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.customer-head .customer-subtitle {
+    color: #5a6178;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.customer-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.customer-search {
+    flex: 1;
+    min-width: 160px;
+    max-width: 300px;
+}
+
+.customer-search svg {
+    color: #b3a89b;
+    font-size: 18px;
+}
+
+.customer-search-clear {
+    padding: 2px;
+    border-radius: 50%;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.customer-search-clear:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+@media (max-width: 900px) {
+
+    .customer-title,
+    .customer-subtitle {
+        display: none;
+    }
+
+    .customer-head {
+        margin-bottom: 16px;
+    }
+
+    .customer-toolbar {
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+}
+
+@media (max-width: 700px) {
+    .customer-search {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .customer-head {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 12px;
+    }
+
+    .customer-head .MuiButton-root {
+        width: 100%;
+    }
+
+    .customer-head .customer-title {
+        font-size: 20px;
+    }
+
+    .customer-head .customer-subtitle {
+        font-size: 13px;
+        margin-top: 2px;
+    }
+}

@@ -115,6 +115,10 @@
 }
 
 @media (max-width: 500px) {
+    .prod-card {
+        padding: 12px 14px;
+    }
+
     .pi-icon-wrap {
         width: 36px;
         height: 36px;
