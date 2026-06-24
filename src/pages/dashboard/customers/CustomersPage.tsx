@@ -31,7 +31,6 @@ import {
     LocationOn as LocationOnIcon,
     ArrowUpward as ArrowUpwardIcon,
     ArrowDownward as ArrowDownwardIcon,
-    VisibilityOffSharp,
 } from "@mui/icons-material";
 
 import "./CustomersPage.css";
