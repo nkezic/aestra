@@ -17,6 +17,21 @@
     transition: border-color .15s, box-shadow .15s;
 }
 
+.pi-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef0f5;
+    color: #5a6178;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+}
+
+.pi-icon-wrap svg {
+    font-size: 18px;
+}
+
 .pi-info {
     flex: 1;
     min-width: 0;
@@ -100,6 +115,11 @@
 }
 
 @media (max-width: 500px) {
+    .pi-icon-wrap {
+        width: 36px;
+        height: 36px;
+    }
+
     .pi-right {
         gap: 6px;
     }
