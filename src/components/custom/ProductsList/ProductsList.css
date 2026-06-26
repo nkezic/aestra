@@ -7,8 +7,7 @@
 .prod-card {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 14px;
     background: #fff;
     padding: 14px 18px;
     border: 1px solid #e8eaf1;
@@ -32,7 +31,7 @@
     font-size: 18px;
 }
 
-.pi-info {
+.pi-body {
     flex: 1;
     min-width: 0;
     display: flex;
@@ -40,13 +39,29 @@
     gap: 3px;
 }
 
+.pi-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
 .pi-name {
+    flex: 1;
+    min-width: 0;
     color: #1c2030;
     font-size: 15px;
     font-weight: 700;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.pi-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
 }
 
 .pi-meta-item {
@@ -65,12 +80,6 @@
 .pi-cur {
     color: #9098ad;
     font-size: 11px;
-}
-
-.pi-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
 }
 
 .stock-badge {
@@ -122,18 +131,15 @@
     color: #e11d48;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
     .prod-card {
         padding: 12px 14px;
+        gap: 10px;
     }
 
     .pi-icon-wrap {
         width: 36px;
         height: 36px;
-    }
-
-    .pi-right {
-        gap: 6px;
     }
 
     .stock-badge {
