@@ -68,6 +68,14 @@ export default function CustomersPage() {
     };
 
     const handleSave = async (data: CustomerInput) => {
+        const name = data.name.toLowerCase();
+        const duplicate = customers.find((c) => c.name.toLowerCase() === name && c.id !== selected?.id);
+
+        if (duplicate) {
+            toast.error(`Kupac sa nazivom "${data.name}" već postoji.`);
+            return;
+        }
+
         try {
             if (selected) {
                 await updateCustomer(selected.id, data);
