@@ -80,7 +80,8 @@ export default function StockEntryModal({ open, entry, products, onSave, onClose
         .map((i) => ({ productId: i.productId, productName: i.productName, quantity: Number(i.quantity) }));
 
     const chosen = new Set(items.map((i) => i.productId).filter(Boolean));
-    const isValid = date !== null && date.isValid() && validItems.length > 0;
+    const allItemsValid = items.length > 0 && validItems.length === items.length;
+    const isValid = date !== null && date.isValid() && allItemsValid;
     const lastItem = items[items.length - 1];
     const canAddItem = chosen.size < products.length && lastItem.productId !== "" && Number(lastItem.quantity) > 0;
 
@@ -123,7 +124,7 @@ export default function StockEntryModal({ open, entry, products, onSave, onClose
 
                 <Box className="modal-body">
                     <DatePicker
-                        label="Datum"
+                        label="Datum *"
                         value={date}
                         format="DD/MM/YYYY"
                         onChange={(newValue) => setDate(newValue)}
@@ -134,7 +135,7 @@ export default function StockEntryModal({ open, entry, products, onSave, onClose
 
                     <Box className="entry-block">
                         <Box className="entry-block-head">
-                            <span className="entry-block-label">Stavke</span>
+                            <span className="entry-block-label">Stavke *</span>
                             <span className="entry-count">{items.length}</span>
                         </Box>
 
@@ -157,7 +158,10 @@ export default function StockEntryModal({ open, entry, products, onSave, onClose
                                             size="small"
                                             fullWidth
                                             onChange={(e) => handleProductChange(item.key, e.target.value)}
-                                            slotProps={{ select: { displayEmpty: true } }}
+                                            slotProps={{
+                                                select: { displayEmpty: true },
+                                                inputLabel: { shrink: true }
+                                            }}
                                         >
                                             <MenuItem value="" sx={{ color: "#9098ad" }}>Izaberi proizvod…</MenuItem>
                                             {opts.map((p) => (
