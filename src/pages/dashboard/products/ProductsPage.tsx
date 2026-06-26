@@ -73,6 +73,14 @@ export default function ProductsPage() {
     };
 
     const handleSave = async (data: ProductInput) => {
+        const name = data.name.toLowerCase();
+        const duplicate = products.find((p) => p.name.toLowerCase() === name && p.id !== selected?.id);
+
+        if (duplicate) {
+            toast.error(`Proizvod sa nazivom "${data.name}" već postoji.`);
+            return;
+        }
+
         try {
             if (selected) {
                 await updateProduct(selected.id, data);
