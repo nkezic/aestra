@@ -39,11 +39,11 @@ import {
 
 import "./ProductsPage.css";
 
-type SortKey = "name" | "price" | "currentStock";
+type SortKey = "name" | "priceMin" | "currentStock";
 
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
     { value: "name", label: "Naziv" },
-    { value: "price", label: "Cena" },
+    { value: "priceMin", label: "Cena" },
     { value: "currentStock", label: "Stanje" },
 ];
 
@@ -123,7 +123,8 @@ export default function ProductsPage() {
     }, [products, query, sortKey, sortDir]);
 
     const totalQuantity = products.reduce((sum, p) => sum + p.currentStock, 0);
-    const totalValue = products.reduce((sum, p) => sum + p.price * p.currentStock, 0);
+    const totalValueMin = products.reduce((sum, p) => sum + p.priceMin * p.currentStock, 0);
+    const totalValueMax = products.reduce((sum, p) => sum + p.priceMax * p.currentStock, 0);
     const deleteTarget = products.find((p) => p.id === deleteId) ?? null;
 
     return (
@@ -160,7 +161,9 @@ export default function ProductsPage() {
                     <Box className="stat-ico"><EuroSymbolIcon /></Box>
                     <Box className="stat-text">
                         <span className="stat-val">
-                            {formatPrice(totalValue, false)}
+                            {formatPrice(totalValueMin, false)}
+                            <span className="stat-val-sep">–</span>
+                            {formatPrice(totalValueMax, false)}
                             <span className="amount-cur">EUR</span>
                         </span>
                         <span className="stat-label">Vrednost zaliha</span>

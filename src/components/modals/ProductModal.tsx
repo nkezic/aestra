@@ -18,22 +18,25 @@ interface ProductModalProps {
 
 export default function ProductModal({ open, product, onSave, onClose }: ProductModalProps) {
     const [name, setName] = useState<string>("");
-    const [price, setPrice] = useState<string>("");
+    const [priceMin, setPriceMin] = useState<string>("");
+    const [priceMax, setPriceMax] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(false);
 
     useEffect(() => {
         if (open) {
             setName(product?.name ?? "");
-            setPrice(product ? String(product.price) : "");
+            setPriceMin(product ? String(product.priceMin) : "");
+            setPriceMax(product ? String(product.priceMax) : "");
         }
-    }, [open, product])
+    }, [open, product]);
 
     const handleSave = async () => {
         setLoading(true);
         try {
             await onSave({
                 name: name.trim(),
-                price: Number(price)
+                priceMin: Number(priceMin),
+                priceMax: Number(priceMax)
             });
             onClose();
         } finally {
@@ -41,7 +44,14 @@ export default function ProductModal({ open, product, onSave, onClose }: Product
         }
     };
 
-    const isValid = name.trim() !== "" && price !== "" && Number(price) >= 0;
+    const minVal = Number(priceMin);
+    const maxVal = Number(priceMax);
+    const isValid =
+        name.trim() !== "" &&
+        priceMin !== "" &&
+        priceMax !== "" &&
+        minVal >= 0 &&
+        maxVal >= minVal;
 
     if (!open) return null;
 
@@ -72,22 +82,38 @@ export default function ProductModal({ open, product, onSave, onClose }: Product
                         value={name}
                         size="small"
                         fullWidth
-                        onChange={e => setName(e.target.value)}
+                        onChange={(e) => setName(e.target.value)}
                     />
-                    <TextField
-                        label="Cena"
-                        type="number"
-                        value={price}
-                        size="small"
-                        fullWidth
-                        onChange={e => setPrice(e.target.value)}
-                        slotProps={{
-                            htmlInput: { min: 0, step: 1 },
-                            input: {
-                                endAdornment: <InputAdornment position="end">EUR</InputAdornment>
-                            }
-                        }}
-                    />
+                    <Box className="modal-row">
+                        <TextField
+                            label="Min cena"
+                            type="number"
+                            value={priceMin}
+                            size="small"
+                            fullWidth
+                            onChange={(e) => setPriceMin(e.target.value)}
+                            slotProps={{
+                                htmlInput: { min: 0, step: 1 },
+                                input: {
+                                    endAdornment: <InputAdornment position="end">EUR</InputAdornment>
+                                }
+                            }}
+                        />
+                        <TextField
+                            label="Max cena"
+                            type="number"
+                            value={priceMax}
+                            size="small"
+                            fullWidth
+                            onChange={(e) => setPriceMax(e.target.value)}
+                            slotProps={{
+                                htmlInput: { min: 0, step: 1 },
+                                input: {
+                                    endAdornment: <InputAdornment position="end">EUR</InputAdornment>
+                                }
+                            }}
+                        />
+                    </Box>
                 </Box>
 
                 <Box className="modal-footer">
@@ -107,5 +133,5 @@ export default function ProductModal({ open, product, onSave, onClose }: Product
                 </Box>
             </Box>
         </Box>
-    )
+    );
 }

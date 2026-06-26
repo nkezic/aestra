@@ -58,6 +58,11 @@
     gap: 16px;
 }
 
+.modal-row {
+    display: flex;
+    gap: 16px;
+}
+
 .modal-footer {
     display: flex;
     align-items: center;

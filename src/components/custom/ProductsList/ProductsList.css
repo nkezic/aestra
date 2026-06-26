@@ -49,14 +49,22 @@
     text-overflow: ellipsis;
 }
 
-.pi-price {
-    font-size: 13px;
+.pi-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
     color: #5a6178;
+    font-size: 13px;
+}
+
+.pi-meta-item svg {
+    color: #9098ad;
+    font-size: 13px;
 }
 
 .pi-cur {
-    font-size: 11px;
     color: #9098ad;
+    font-size: 11px;
 }
 
 .pi-right {

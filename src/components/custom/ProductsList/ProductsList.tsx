@@ -10,6 +10,7 @@ import {
     Delete as DeleteIcon,
     Edit as EditIcon,
     Inventory2 as Inventory2Icon,
+    EuroSymbol as EuroSymbolIcon,
 } from "@mui/icons-material";
 
 import "./ProductsList.css";
@@ -25,16 +26,21 @@ export default function ProductsList({ products, onEdit, onDelete }: ProductsLis
         <Box className="prod-list">
             {products.map((product) => {
                 const outOfStock = product.currentStock === 0;
+                const samePrice = product.priceMin === product.priceMax;
                 return (
                     <Box key={product.id} className="prod-card">
                         <Box className="pi-icon-wrap">
                             <Inventory2Icon />
                         </Box>
+
                         <Box className="pi-info">
                             <span className="pi-name">{product.name}</span>
-                            <span className="pi-price">
-                                {formatPrice(product.price, false)}
-                                <span className="pi-cur"> EUR</span>
+                            <span className="pi-meta-item">
+                                <EuroSymbolIcon />
+                                {samePrice
+                                    ? <>{formatPrice(product.priceMin, false)}<span className="pi-cur"> EUR</span></>
+                                    : <>{formatPrice(product.priceMin, false)} – {formatPrice(product.priceMax, false)}<span className="pi-cur"> EUR</span></>
+                                }
                             </span>
                         </Box>
 

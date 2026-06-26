@@ -89,6 +89,12 @@
     letter-spacing: 0.06em;
 }
 
+.stat-val-sep {
+    color: #9098ad;
+    font-size: 18px;
+    font-weight: 400;
+}
+
 .products-toolbar {
     display: flex;
     align-items: center;

@@ -1,10 +1,11 @@
 export interface Product {
     id: string;
     name: string;
-    price: number;
+    priceMin: number;
+    priceMax: number;
     currentStock: number;
     createdBy: string;
     createdAt: Date | null;
 }
 
-export type ProductInput = Pick<Product, "name" | "price">;
+export type ProductInput = Pick<Product, "name" | "priceMin" | "priceMax">;

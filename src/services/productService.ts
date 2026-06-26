@@ -13,7 +13,8 @@ export async function getProducts(): Promise<Product[]> {
         return {
             id: d.id,
             name: data.name as string,
-            price: data.price as number,
+            priceMin: data.priceMin as number,
+            priceMax: data.priceMax as number,
             currentStock: (data.currentStock as number) ?? 0,
             createdBy: (data.createdBy as string) ?? "",
             createdAt: data.createdAt?.toDate() ?? null
