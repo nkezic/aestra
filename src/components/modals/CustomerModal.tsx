@@ -74,7 +74,7 @@ export default function CustomerModal({ open, customer, onSave, onClose }: Custo
 
                 <Box className="modal-body">
                     <TextField
-                        label="Naziv"
+                        label="Naziv *"
                         value={name}
                         size="small"
                         fullWidth
