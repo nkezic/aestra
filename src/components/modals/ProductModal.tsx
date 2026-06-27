@@ -78,7 +78,7 @@ export default function ProductModal({ open, product, onSave, onClose }: Product
 
                 <Box className="modal-body">
                     <TextField
-                        label="Naziv"
+                        label="Naziv *"
                         value={name}
                         size="small"
                         fullWidth
@@ -86,7 +86,7 @@ export default function ProductModal({ open, product, onSave, onClose }: Product
                     />
                     <Box className="modal-row">
                         <TextField
-                            label="Min cena"
+                            label="Min cena *"
                             type="number"
                             value={priceMin}
                             size="small"
@@ -100,7 +100,7 @@ export default function ProductModal({ open, product, onSave, onClose }: Product
                             }}
                         />
                         <TextField
-                            label="Max cena"
+                            label="Max cena *"
                             type="number"
                             value={priceMax}
                             size="small"
