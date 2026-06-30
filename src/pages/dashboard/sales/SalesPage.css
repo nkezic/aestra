@@ -33,6 +33,24 @@
     margin-top: 4px;
 }
 
+.stat-card-pos .stat-ico {
+    background: #e3f5ea;
+    color: #167a44;
+}
+
+.stat-card-pos .stat-val {
+    color: #167a44;
+}
+
+.stat-card-neg .stat-ico {
+    background: #fdeaec;
+    color: #c41d3b;
+}
+
+.stat-card-neg .stat-val {
+    color: #c41d3b;
+}
+
 .sales-toolbar {
     display: flex;
     align-items: center;
