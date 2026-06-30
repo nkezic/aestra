@@ -6,7 +6,7 @@ import { Product } from "../../models/Product";
 import { StockEntry, StockEntryInput, StockEntryItem } from "../../models/StockEntry";
 
 //Material-UI
-import { Box, Button, IconButton, MenuItem, TextField, Typography } from "@mui/material";
+import { Autocomplete, Box, Button, IconButton, TextField, Typography } from "@mui/material";
 import { Add as AddIcon, Close as CloseIcon, Delete as DeleteIcon } from "@mui/icons-material";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 
@@ -54,11 +54,16 @@ export default function StockEntryModal({ open, entry, products, onSave, onClose
         setLoading(false);
     }, [open, entry]);
 
-    const handleProductChange = (key: number, productId: string) => {
-        const product = products.find((p) => p.id === productId);
+    const handleProductChange = (key: number, product: Product | null) => {
         setItems((prev) =>
             prev.map((item) =>
-                item.key === key ? { ...item, productId, productName: product?.name ?? "" } : item
+                item.key === key
+                    ? {
+                        ...item,
+                        productId: product?.id ?? "",
+                        productName: product?.name ?? ""
+                    }
+                    : item
             )
         );
     };
@@ -153,22 +158,21 @@ export default function StockEntryModal({ open, entry, products, onSave, onClose
                                     .sort((a, b) => a.name.localeCompare(b.name));
                                 return (
                                     <Box key={item.key} className="entry-line">
-                                        <TextField
-                                            select
-                                            value={item.productId}
-                                            size="small"
+                                        <Autocomplete
+                                            options={opts}
+                                            getOptionLabel={(p) => p.name}
+                                            value={products.find((p) => p.id === item.productId) ?? null}
+                                            isOptionEqualToValue={(opt, val) => opt.id === val.id}
+                                            noOptionsText="Nema rezultata"
                                             fullWidth
-                                            onChange={(e) => handleProductChange(item.key, e.target.value)}
-                                            slotProps={{
-                                                select: { displayEmpty: true },
-                                                inputLabel: { shrink: true }
-                                            }}
-                                        >
-                                            <MenuItem value="" sx={{ color: "#9098ad" }}>Izaberi proizvod…</MenuItem>
-                                            {opts.map((p) => (
-                                                <MenuItem key={p.id} value={p.id}>{p.name}</MenuItem>
-                                            ))}
-                                        </TextField>
+                                            onChange={(_, p) => handleProductChange(item.key, p)}
+                                            renderInput={(params) => (
+                                                <TextField
+                                                    {...params}
+                                                    size="small"
+                                                />
+                                            )}
+                                        />
                                         <TextField
                                             type="number"
                                             value={item.quantity}
