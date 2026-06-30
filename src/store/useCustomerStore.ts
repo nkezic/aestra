@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 //Models
-import type { Customer } from "../models/Customer";
+import { Customer } from "../models/Customer";
 
 interface CustomerState {
     customers: Customer[];

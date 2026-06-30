@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 //Models
-import type { StockEntry } from "../models/StockEntry";
+import { StockEntry } from "../models/StockEntry";
 
 interface StockEntryState {
     stockEntries: StockEntry[];

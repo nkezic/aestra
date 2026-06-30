@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 
 //Models
-import type { StockEntry } from "../../../models/StockEntry";
+import { StockEntry } from "../../../models/StockEntry";
 
 //Material-UI
 import { Box, IconButton } from "@mui/material";

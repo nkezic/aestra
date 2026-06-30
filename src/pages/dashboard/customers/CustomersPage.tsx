@@ -11,7 +11,7 @@ import useCustomerStore from "../../../store/useCustomerStore";
 import { useFetchCustomers } from "../../../hooks/useFetchCustomers";
 
 //Models
-import type { Customer, CustomerInput } from "../../../models/Customer";
+import { Customer, CustomerInput } from "../../../models/Customer";
 
 //Components
 import ConfirmDialog from "../../../components/modals/ConfirmDialog";

@@ -1,5 +1,5 @@
 import { createTheme } from "@mui/material/styles";
-import type { } from '@mui/x-date-pickers/themeAugmentation';
+import { } from '@mui/x-date-pickers/themeAugmentation';
 
 declare module "@mui/material/Button" {
     interface ButtonPropsVariantOverrides {

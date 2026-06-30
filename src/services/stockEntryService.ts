@@ -2,7 +2,7 @@ import { Timestamp, QueryConstraint, collection, doc, getDocs, orderBy, query, r
 import { auth, db } from "../lib/firebase";
 
 //Models
-import type { StockEntry, StockEntryInput, StockEntryItem } from "../models/StockEntry";
+import { StockEntry, StockEntryInput, StockEntryItem } from "../models/StockEntry";
 
 const col = collection(db, "stock_entries");
 

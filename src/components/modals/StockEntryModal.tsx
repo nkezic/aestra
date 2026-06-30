@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import dayjs, { type Dayjs } from "dayjs";
 
 //Models
-import type { Product } from "../../models/Product";
-import type { StockEntry, StockEntryInput, StockEntryItem } from "../../models/StockEntry";
+import { Product } from "../../models/Product";
+import { StockEntry, StockEntryInput, StockEntryItem } from "../../models/StockEntry";
 
 //Material-UI
 import { Box, Button, IconButton, MenuItem, TextField, Typography } from "@mui/material";
@@ -87,6 +87,7 @@ export default function StockEntryModal({ open, entry, products, onSave, onClose
 
     const handleSave = async () => {
         if (!isValid) return;
+
         setLoading(true);
         try {
             await onSave({

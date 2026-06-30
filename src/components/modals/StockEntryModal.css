@@ -53,7 +53,7 @@
     display: grid;
     grid-template-columns: 1fr 80px 36px;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
 }
 
 .entry-line .entry-line-del {

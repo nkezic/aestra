@@ -1,0 +1,59 @@
+.sale-modal {
+    max-width: 580px;
+}
+
+.sale-entry-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.sale-col-headers {
+    display: grid;
+    grid-template-columns: 1fr 80px 140px 36px;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 6px;
+    padding: 0 2px;
+}
+
+.sale-col-headers span {
+    color: #5a6178;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.sale-line {
+    display: grid;
+    grid-template-columns: 1fr 80px 140px 36px;
+    align-items: center;
+    gap: 8px;
+}
+
+.sale-entry-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.sale-total {
+    color: #5a6178;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.sale-total b {
+    color: #1c2030;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .sale-col-headers {
+        grid-template-columns: 1fr 46px 90px 36px;
+    }
+
+    .sale-line {
+        grid-template-columns: 1fr 46px 90px 36px;
+    }
+}

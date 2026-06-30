@@ -14,7 +14,7 @@ import { useFetchProducts } from "../../../hooks/useFetchProducts";
 import { formatPrice } from "../../../helpers/formatters";
 
 //Models
-import type { Product, ProductInput } from "../../../models/Product";
+import { Product, ProductInput } from "../../../models/Product";
 
 //Components
 import ConfirmDialog from "../../../components/modals/ConfirmDialog";

@@ -2,7 +2,7 @@ import { addDoc, collection, deleteDoc, doc, getDocs, serverTimestamp, updateDoc
 import { auth, db } from "../lib/firebase";
 
 //Models
-import type { Product, ProductInput } from "../models/Product";
+import { Product, ProductInput } from "../models/Product";
 
 const col = collection(db, "products");
 

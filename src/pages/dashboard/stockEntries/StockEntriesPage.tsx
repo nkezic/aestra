@@ -17,7 +17,7 @@ import { useFetchStockEntries } from "../../../hooks/useFetchStockEntries";
 import { getPeriodDates, Period } from "../../../helpers/dates";
 
 //Models
-import type { StockEntry, StockEntryInput } from "../../../models/StockEntry";
+import { StockEntry, StockEntryInput } from "../../../models/StockEntry";
 
 //Components
 import ConfirmDialog from "../../../components/modals/ConfirmDialog";
@@ -92,7 +92,8 @@ export default function StockEntriesPage() {
                 await addStockEntry(data);
                 toast.success("Ulaz je uspešno dodat.");
             }
-            await Promise.all([fetchStockEntries(), fetchProducts()]);
+            const dates = getPeriodDates(period, from, to);
+            await Promise.all([fetchStockEntries(dates.from, dates.to), fetchProducts()]);
         } catch {
             toast.error("Došlo je do greške. Pokušajte ponovo.");
         }
@@ -104,7 +105,8 @@ export default function StockEntriesPage() {
         try {
             await deleteStockEntry(entryToDelete.id, entryToDelete.items);
             setEntryToDelete(null);
-            await Promise.all([fetchStockEntries(), fetchProducts()]);
+            const dates = getPeriodDates(period, from, to);
+            await Promise.all([fetchStockEntries(dates.from, dates.to), fetchProducts()]);
             toast.success("Ulaz je uspešno obrisan.");
         } catch {
             toast.error("Došlo je do greške. Pokušajte ponovo.");
@@ -115,7 +117,10 @@ export default function StockEntriesPage() {
         if (!val) return;
 
         setPeriod(val as Period);
-        if (val !== "custom") { setFrom(null); setTo(null); }
+        if (val !== "custom") {
+            setFrom(null);
+            setTo(null);
+        }
     };
 
     const filtered = useMemo(() => {

@@ -14,6 +14,7 @@ import Dashboard from "./pages/dashboard/Dashboard";
 import ProductsPage from "./pages/dashboard/products/ProductsPage";
 import StockEntriesPage from "./pages/dashboard/stockEntries/StockEntriesPage";
 import CustomersPage from "./pages/dashboard/customers/CustomersPage";
+import SalesPage from "./pages/dashboard/sales/SalesPage";
 import LoginPage from "./pages/login/LoginPage";
 
 export default function App() {
@@ -45,6 +46,7 @@ export default function App() {
                     <Route path="products" element={<ProductsPage />} />
                     <Route path="inbound" element={<StockEntriesPage />} />
                     <Route path="customers" element={<CustomersPage />} />
+                    <Route path="sales" element={<SalesPage />} />
                 </Route>
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

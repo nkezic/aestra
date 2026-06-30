@@ -18,6 +18,7 @@ import {
     Input as InputIcon,
     Inventory as InventoryIcon,
     PeopleAlt as PeopleAltIcon,
+    ShoppingCart as ShoppingCartIcon,
     ExitToApp as ExitToAppIcon,
     Person as PersonIcon,
     Edit as EditIcon
@@ -29,12 +30,14 @@ const navItems = [
     { label: "Proizvodi", path: "/dashboard/products", icon: <InventoryIcon /> },
     { label: "Kupci", path: "/dashboard/customers", icon: <PeopleAltIcon /> },
     { label: "Ulaz", path: "/dashboard/inbound", icon: <InputIcon /> },
+    { label: "Prodaja", path: "/dashboard/sales", icon: <ShoppingCartIcon /> },
 ];
 
 const PAGE_TITLES: Record<string, string> = {
     "/dashboard/products": "Proizvodi",
     "/dashboard/inbound": "Ulaz",
     "/dashboard/customers": "Kupci",
+    "/dashboard/sales": "Prodaja",
 };
 
 export default function Dashboard() {

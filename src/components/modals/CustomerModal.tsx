@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 //Models
-import type { Customer, CustomerInput } from "../../models/Customer";
+import { Customer, CustomerInput } from "../../models/Customer";
 
 //Material-UI
 import { Box, Button, IconButton, TextField, Typography } from "@mui/material";

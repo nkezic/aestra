@@ -2,7 +2,7 @@
 import { formatPrice } from "../../../helpers/formatters";
 
 //Models
-import type { Product } from "../../../models/Product";
+import { Product } from "../../../models/Product";
 
 //Material-UI
 import { Box, IconButton } from "@mui/material";

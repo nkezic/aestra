@@ -1,5 +1,5 @@
 //Models
-import type { Customer } from "../../../models/Customer";
+import { Customer } from "../../../models/Customer";
 
 //Material-UI
 import { Box, IconButton } from "@mui/material";
